@@ -1,0 +1,30 @@
+import sys
+
+import pytest
+
+SYSTEM_VERSION = 'v1.2.0'
+
+
+@pytest.mark.skipif(
+    SYSTEM_VERSION == "v1.3.0",
+    reason = "Тест не может быть запущен на версии системы v1.3.0"
+)
+def test_python_version_valid():
+    ...
+
+
+@pytest.mark.skipif(
+    SYSTEM_VERSION == "v1.2.0",
+    reason = "Тест не может быть запущен на версии системы v1.2.0"
+
+)
+def test_python_version_invalid():
+    ...
+
+
+class TestSuiteSkipif:
+    def test_python_version1(self):
+        ...
+
+    def test_python_version2(self):
+        ...
